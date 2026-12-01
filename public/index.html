@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Swaram</title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=IBM+Plex+Sans:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="atmosphere" aria-hidden="true"></div>
+
+    <main class="stage">
+      <header class="brand">
+        <h1>Swaram</h1>
+        <p class="tagline">Eight notes. Your keys. Play.</p>
+      </header>
+
+      <p id="status" class="status" role="status" aria-live="polite">
+        Click a key or press a mapped letter to play.
+      </p>
+
+      <div class="controls">
+        <button type="button" id="map-toggle" class="map-toggle" aria-pressed="false">
+          Map keys
+        </button>
+        <button type="button" id="reset-map" class="reset-map">Reset map</button>
+      </div>
+
+      <section class="keyboard" id="keyboard" aria-label="Swaram keyboard">
+        <!-- keys rendered by app.js -->
+      </section>
+
+      <section class="notes" aria-labelledby="notes-heading">
+        <div class="notes-header">
+          <h2 id="notes-heading">Music notes</h2>
+          <div class="notes-actions">
+            <button type="button" id="play-notes" class="play-notes">Play notes</button>
+            <button type="button" id="stop-notes" class="stop-notes" hidden>Stop</button>
+            <button type="button" id="capture-toggle" class="capture-toggle" aria-pressed="false">
+              Capture play
+            </button>
+            <button type="button" id="clear-notes" class="clear-notes">Clear</button>
+          </div>
+        </div>
+        <textarea
+          id="music-notes"
+          class="notes-pad"
+          spellcheck="false"
+          placeholder="Write swaras here… e.g. Sa Re Ga Ma Pa Dha Ni Sa↑&#10;Then hit Play notes."
+        ></textarea>
+        <p class="notes-hint">Saved automatically. Recognizes Sa Re Ga Ma Pa Dha Ni Sa↑ (or Sa').</p>
+      </section>
+    </main>
+
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>
