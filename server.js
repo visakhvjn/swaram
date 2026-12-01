@@ -5,6 +5,7 @@ import { fileURLToPath } from 'node:url';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const PORT = Number(process.env.PORT) || 3000;
+const rootPublic = path.join(__dirname, 'public');
 
 const MIME = {
   '.html': 'text/html; charset=utf-8',
@@ -21,26 +22,18 @@ function resolveFile(urlPath) {
   const clean = decodeURIComponent(urlPath.split('?')[0]);
 
   if (clean === '/' || clean === '') {
-    return path.join(__dirname, 'public', 'index.html');
+    return path.join(rootPublic, 'index.html');
   }
 
-  if (clean.startsWith('/swaram/')) {
-    return path.join(__dirname, clean.slice(1));
-  }
-
-  return path.join(__dirname, 'public', clean.slice(1));
+  return path.join(rootPublic, clean.slice(1));
 }
 
 const server = http.createServer((req, res) => {
   const filePath = resolveFile(req.url ?? '/');
-  const rootPublic = path.join(__dirname, 'public');
-  const rootSwaram = path.join(__dirname, 'swaram');
-
   const resolved = path.resolve(filePath);
   const allowed =
-    resolved.startsWith(rootPublic + path.sep) ||
     resolved === path.join(rootPublic, 'index.html') ||
-    resolved.startsWith(rootSwaram + path.sep);
+    resolved.startsWith(rootPublic + path.sep);
 
   if (!allowed) {
     res.writeHead(403);

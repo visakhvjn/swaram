@@ -9,14 +9,14 @@ eventEmitter.on('key', (key) => {
   console.log('Key pressed:', key);
 
   switch(key) {
-    case 'a': audio.play('swaram/sa.wav'); break;
-    case 's': audio.play('swaram/re.wav'); break;
-    case 'd': audio.play('swaram/ga.wav'); break;
-    case 'f': audio.play('swaram/ma.wav'); break;
-    case 'g': audio.play('swaram/pa.wav'); break;
-    case 'h': audio.play('swaram/dha.wav'); break;
-    case 'j': audio.play('swaram/ni.wav'); break;
-    case 'k': audio.play('swaram/sa_high.wav'); break;
+    case 'a': audio.play('public/swaram/sa.wav'); break;
+    case 's': audio.play('public/swaram/re.wav'); break;
+    case 'd': audio.play('public/swaram/ga.wav'); break;
+    case 'f': audio.play('public/swaram/ma.wav'); break;
+    case 'g': audio.play('public/swaram/pa.wav'); break;
+    case 'h': audio.play('public/swaram/dha.wav'); break;
+    case 'j': audio.play('public/swaram/ni.wav'); break;
+    case 'k': audio.play('public/swaram/sa_high.wav'); break;
   }
 });
 
